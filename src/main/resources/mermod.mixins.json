@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "io.github.thatpreston.mermod.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixins": ["LivingEntityMixin", "PlayerMixin"],
+  "client": [
+    "AvatarRendererMixin",
+    "AvatarRenderStateMixin",
+    "GameRendererMixin",
+    "HumanoidArmorLayerMixin",
+    "HumanoidModelMixin",
+    "ModelPartAccessor",
+    "PlayerModelMixin"
+  ],
+  "injectors": { "defaultRequire": 0 }
+}
