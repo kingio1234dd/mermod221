@@ -41,7 +41,7 @@ public class SeaNecklaceItem extends Item {
             ItemStack stack = removeModifier(necklace);
             if(!stack.isEmpty()) {
                 if(!player.addItem(stack)) {
-                    player.drop(stack, false);
+                    player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 return InteractionResult.SUCCESS;
             }

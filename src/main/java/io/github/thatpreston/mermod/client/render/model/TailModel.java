@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
-import net.minecraft.client.renderer.OutlineBufferSource;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.ARGB;
@@ -100,7 +99,7 @@ public class TailModel extends EntityModel<AvatarRenderState> {
     }
     public void submit(PoseStack stack, OrderedSubmitNodeCollector collector, int light, int overlay, TailStyle style, RenderType renderType, int outlineColor, boolean isOverlay) {
         if(style.hasBra()) {
-            collector.submitModelPart(this.bra, stack, renderType, light, overlay, null, false, false, isOverlay ? -1 : style.braColor(), outlineColor);
+            collector.submitModelPart(this.bra, stack, renderType, light, overlay, null, isOverlay ? -1 : style.braColor(), outlineColor);
         }
         this.renderParts(this.parts, stack, collector, light, overlay, renderType, style, outlineColor, isOverlay);
     }
@@ -123,11 +122,6 @@ public class TailModel extends EntityModel<AvatarRenderState> {
             ModelPart.Cube cube = cubes.get(cubeIndex);
             collector.submitCustomGeometry(stack, renderType, (pose, consumer) -> {
                 cube.compile(pose, consumer, light, overlay, color);
-                if(outlineColor != 0 && (renderType.outline().isPresent() || renderType.isOutline())) {
-                    OutlineBufferSource outlineBufferSource = Minecraft.getInstance().renderBuffers().outlineBufferSource();
-                    outlineBufferSource.setColor(outlineColor);
-                    cube.compile(pose, outlineBufferSource.getBuffer(renderType), light, overlay, color);
-                }
             });
         }
     }

@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -23,8 +22,8 @@ import java.util.function.UnaryOperator;
 
 public class RegistryHandler {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Mermod.MOD_ID, Registries.ITEM);
-    public static final RegistrySupplier<Item> SEA_NECKLACE = registerItem("sea_necklace", key -> new SeaNecklaceItem(new Item.Properties().setId(key).arch$tab(CreativeModeTabs.TOOLS_AND_UTILITIES).stacksTo(1).equippable(EquipmentSlot.CHEST)));
-    public static final RegistrySupplier<Item> SEA_CRYSTAL = registerItem("sea_crystal", key -> new Item(new Item.Properties().setId(key).arch$tab(CreativeModeTabs.INGREDIENTS)));
+    public static final RegistrySupplier<Item> SEA_NECKLACE = registerItem("sea_necklace", key -> new SeaNecklaceItem(new Item.Properties().setId(key).stacksTo(1).equippable(EquipmentSlot.CHEST)));
+    public static final RegistrySupplier<Item> SEA_CRYSTAL = registerItem("sea_crystal", key -> new Item(new Item.Properties().setId(key)));
     public static final RegistrySupplier<Item> MERMAID_BRA_MODIFIER = registerModifierItem("bra", new NecklaceModifier("mermaid_bra", 16777215), true);
     public static final RegistrySupplier<Item> GLOWING_PEARL_MODIFIER = registerModifierItem("glint", new NecklaceModifier("glowing_pearl", 16777060));
     public static final RegistrySupplier<Item> TAIL_GRADIENT_MODIFIER = registerModifierItem("gradient", new NecklaceModifier("tail_gradient", 16777215), true);
@@ -47,7 +46,7 @@ public class RegistryHandler {
         return registerModifierItem(type, modifier, false);
     }
     private static RegistrySupplier<Item> registerModifierItem(String type, NecklaceModifier modifier, boolean dyeable) {
-        return registerItem(modifier.id() + "_modifier", key -> new NecklaceModifierItem(new Item.Properties().setId(key).arch$tab(CreativeModeTabs.INGREDIENTS), type, modifier, dyeable));
+        return registerItem(modifier.id() + "_modifier", key -> new NecklaceModifierItem(new Item.Properties().setId(key), type, modifier, dyeable));
     }
     public static <T> RegistrySupplier<DataComponentType<T>> registerComponentType(String id, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENT_TYPES.register(id, () -> builder.apply(DataComponentType.builder()).build());
